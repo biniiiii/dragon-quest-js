@@ -1,39 +1,100 @@
-body{
-    background-color: darkblue;
-}
-#text{
-    background-color: black;
-    color: white;
-    padding: 10px;
-}
-#game {
-    max-width: 500px;
-    max-height: 400px;
-    background-color: lightgray;
-    color: white;
-    margin: 0 auto;
-    padding: 10px;
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background: #0a0a1a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'Press Start 2P', monospace;
+    color: #e8f4e8;
 }
 
-#controls {
-    border: 1px black solid;
-    padding: 5px;
+#game {
+    width: 780px;
+    background: #0f1f0f;
+    border: 4px solid #22ff44;
+    padding: 32px;
+    position: relative;
 }
+
+#game::before {
+    content: '◆ DRAGON REPELLER ◆';
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0a0a1a;
+    color: #22ff44;
+    font-size: 7px;
+    padding: 0 8px;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+#stats, #controls, #monsterStats, #text { position: relative; }
 
 #stats {
-    border: 1px black solid;
-    color: black;
-    padding: 5px;
+    display: flex;
+    justify-content: space-between;
+    border: 3px solid #22ff44;
+    background: #050f05;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    gap: 8px;
+    flex-wrap: wrap;
 }
 
+.stat { font-size: 9px; color: #aaffaa; display: flex; flex-direction: column; gap: 5px; }
+.stat strong { color: #ffee44; font-size: 11px; }
+
+#controls {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+#controls button {
+    flex: 1;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px;
+    padding: 14px 8px;
+    background: #050f05;
+    color: #22ff44;
+    border: 3px solid #22ff44;
+    cursor: pointer;
+    line-height: 1.8;
+    box-shadow: 4px 4px 0 #22ff44;
+    outline: none;
+    transition: none;
+}
+
+#controls button:hover {
+    background: #22ff44;
+    color: #050f05;
+    box-shadow: 2px 2px 0 #aaffaa;
+    transform: translate(2px, 2px);
+}
 #monsterStats {
     display: none;
-    border: 1px black solid;
-    color: white;
-    padding: 5px;
-    background-color: red;
+    border: 3px solid #ff4444;
+    background: #1a0505;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    box-shadow: 4px 4px 0 #ff4444;
 }
 
-.stat {
-    padding-right: 10px;
+#monsterStats .stat { color: #ffaaaa; margin-bottom: 6px; }
+#monsterStats .stat strong { color: #ff4444; }
+
+#text {
+    border: 3px solid #22ff44;
+    background: #050f05;
+    padding: 20px;
+    font-size: 10px;
+    line-height: 2.4;
+    color: #ccffcc;
+    min-height: 140px;
 }

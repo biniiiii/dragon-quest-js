@@ -23,42 +23,42 @@ const monsterHealthText = document.querySelector("#monsterHealth");
 const locations=[ //create an array of objects
     { 
         name:"town square", //can write "name" but on button text there is space in between so use ""
-        text:"You are in the town square. Where do you want to go?",
+        text:"You are back in the town square. Where do you want to go? Go and defeat the dragon bru",
     "button text":["Go to store", "Go to cave", "Fight dragon"],
 "button functions":[goStore, goCave, fightDragon]
     },
 {name:"store",
-    text:"You enter the store.",
+    text:"You enter the store.Shop anything you want 🛍",
     "button text":["Buy 10 health (10 gold)", "Buy weapon (30 gold)", "Go back to town"],
     "button functions":[buyHealth, buyWeapon, goTown]
 },
 {name:"cave",
-    text:"You enter the cave.YOu see a monster.",
+    text:"You enter the cave.YOu see a monster. 👹",
     "button text":["Fight Slime", "flight beast","Go back to town"],
     "button functions":[fightSlime,fightBeast, goTown]
 },
 {name:"fight",
-    text:"You are fighting a mosnter",
+    text:"You are fighting a mosnter 🗡",
     "button text":["Attack", "dodge","Run"],
     "button functions":[attack,dodge, goTown]
 },
 {name:"kill monster",
-    text:"The moster screams arghhh! as it dies . You gain experience point and find gold",
+    text:"The moster screams 😱 arghhh! as it dies . You gain experience point and find gold 🍻",
     "button text":["go back to town", "go back to town","go back to town"],
     "button functions":[goTown,goTown, easteregg]  //randomly adding one easter egg on the buttons users may get lucky if they find this lol
 },
 {name:"lose",
-    text:"You die noobie ",
+    text:"You die noobie 😕",
     "button text":["Replay?", "Replay?","Replay?"],
     "button functions":[restart,restart, restart]
 },
 {name:"win",
-    text:"Omg gurl u won u defeted the dragon tuff gurl",
+    text:"Omg gurl u won u defeted the dragon tuff gurl ",
     "button text":["Replay?", "Replay?","Replay?"],
     "button functions":[restart,restart, restart]
 },
 {name:"easter egg ",
-    text:"You found a secret game. pick the number above if it matches with one of the random numbers above then u win automatically",
+    text:"You found a secret game. 🤫 pick the number above if it matches with one of the random numbers above then u win automatically",
     "button text":["2", "8","go to town"],
     "button functions":[pickTwo,pickEight, goTown]
 },
@@ -145,10 +145,10 @@ if (gold>=10){
     health+=10;
     goldText.innerText = gold; //goldtext contains the gold value in the html file
     healthText.innerText = health;
+    text.innerText="Health has been added check above bruski 😉"
 }else{
     text.innerText = 'You do not have enough gold to buy health';
 }
-
 }
 function buyWeapon(){
     if(currentWeapon< weapons.length - 1){ //index 4-1 so 0 1 2 3
@@ -159,10 +159,10 @@ function buyWeapon(){
         goldText.innerText = gold;
         text.innerText = 'You bought a ' + newWeapon + ' for 30 gold.';
         inventory.push(newWeapon);//pushes new weapon in the initialized array
-        text.innerText+= "In your inventory you have :" + inventory ;
+        text.innerText+= "In your inventory you have  \n :" + inventory ;
     }
     else{
-        text.innerText = 'You do not have enough gold to buy a weapon';
+        text.innerText = 'You do not have enough gold to buy a weapon bru';
     }
 }
 else{
@@ -197,14 +197,14 @@ function fightDragon(){
     goFight();
 }
 function attack(){
-    text.innerText= "The" + monsters[fighting].name + "attacks";
-    text.innerText+= "You attack it with your" + weapons[currentWeapon].name + ".";
+    text.innerText= "The " + monsters[fighting].name + " attacks";
+    text.innerText+= "\nYou attack it with your" + weapons[currentWeapon].name + ".";
 
     if (isMonsterhit()){
       health-= getMonsterAttackValue(monsters[fighting].level); //to fight the monster acc to its level
     }
     else {
-        text.innerText+= "you miss bru";
+        text.innerText+= "\nyou miss bru";
     }
 
     monsterHealth-= weapons[currentWeapon].power + Math.floor(Math.random()*xp)+1;
@@ -281,10 +281,10 @@ function easteregg(){
     update(locations[7])
 }
 function pickEight(){
-pick(2);
+pick(8);
 }
 function pickTwo(){
-pick(8);
+pick(2);
 }
 function pick(no){
     let numbers=[];
@@ -292,7 +292,7 @@ function pick(no){
         numbers.push(Math.floor(Math.random()*11))
     }
 
-    text.innerText= "You picked" + no + ".here are some random numbers:\n"
+    text.innerText= "You picked \n" + no + " \n .here are some random numbers:\n"
 
     //just randomly learning for loop 
     for(let i=0;i<10;i++){
@@ -315,3 +315,4 @@ function pick(no){
         }
     }
 }
+
