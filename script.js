@@ -292,7 +292,7 @@ function pick(no){
         numbers.push(Math.floor(Math.random()*11))
     }
 
-    text.innerText= "You picked" + guess + ".here are some random numbers:\n"
+    text.innerText= "You picked" + no + ".here are some random numbers:\n"
 
     //just randomly learning for loop 
     for(let i=0;i<10;i++){
